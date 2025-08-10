@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetAdopt - Advanced Navigation</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: rgba(255, 255, 255, 0.95);
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --neon-glow: 0 0 30px rgba(102, 126, 234, 0.4);
+            --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-medium: 0 12px 40px rgba(0, 0, 0, 0.15);
+            --shadow-heavy: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #667eea 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 60%),
+                radial-gradient(circle at 40% 40%, rgba(120, 200, 255, 0.2) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Advanced Navbar */
+        .navbar {
+            background: var(--glass-bg) !important;
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-medium);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: sticky;
+            top: 0;
+            z-index: 1050;
+            padding: 0.8rem 0;
+            margin: 0 1rem;
+            border-radius: 0 0 20px 20px;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.12) !important;
+            box-shadow: var(--shadow-heavy);
+            transform: translateY(-2px);
+        }
+
+        .navbar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 20px 20px 0 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .navbar.scrolled::before {
+            opacity: 1;
+        }
+
+        /* Brand Styling */
+        .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            display: flex;
+            align-items: center;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            filter: drop-shadow(var(--neon-glow));
+        }
+
+        .navbar-brand i {
+            background: var(--accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulseGlow 3s ease-in-out infinite;
+            margin-right: 0.5rem;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { 
+                transform: scale(1);
+                filter: drop-shadow(0 0 5px rgba(79, 172, 254, 0.5));
+            }
+            50% { 
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 15px rgba(79, 172, 254, 0.8));
+            }
+        }
+
+        /* Navigation Links */
+        .navbar-nav {
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-primary) !important;
+            padding: 0.75rem 1.25rem !important;
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 0.2rem;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0.9;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: white !important;
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: var(--neon-glow);
+        }
+
+        .nav-link:hover::before {
+            left: 0;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-link.active {
+            background: var(--primary) !important;
+            color: white !important;
+            border-color: rgba(102, 126, 234, 0.5);
+            box-shadow: var(--neon-glow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link i {
+            margin-right: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-link:hover i {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            border: none;
+            box-shadow: var(--shadow-heavy);
+            border-radius: 20px;
+            backdrop-filter: blur(25px) saturate(180%);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1rem;
+            margin-top: 0.75rem;
+            min-width: 280px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dropdown-menu::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 12px solid var(--glass-bg);
+            filter: drop-shadow(0 -4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .dropdown-item {
+            padding: 1rem 1.25rem;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            border-radius: 15px;
+            margin: 0.25rem 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .dropdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0.9;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .dropdown-item:hover {
+            color: white;
+            transform: translateX(8px) scale(1.02);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(102, 126, 234, 0.3);
+            box-shadow: var(--neon-glow);
+        }
+
+        .dropdown-item:hover::before {
+            left: 0;
+        }
+
+        .dropdown-item i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .dropdown-item:hover i {
+            transform: scale(1.3) rotate(10deg);
+        }
+
+        /* Search Container */
+        .search-container {
+            position: relative;
+            margin-right: 1rem;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            border-radius: 25px !important;
+            color: var(--text-primary) !important;
+            padding: 0.6rem 1rem !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            width: 200px;
+        }
+
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border-color: rgba(102, 126, 234, 0.5) !important;
+            box-shadow: var(--neon-glow) !important;
+            color: white !important;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .search-btn {
+            background: var(--primary) !important;
+            border: none !important;
+            border-radius: 50% !important;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* User Actions */
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--primary);
+            border: none;
+            border-radius: 25px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: var(--shadow-medium);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-outline-primary {
+            border: 2px solid transparent;
+            background: linear-gradient(var(--glass-bg), var(--glass-bg)) padding-box,
+                        var(--primary) border-box;
+            border-radius: 25px;
+            color: var(--text-primary);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 0.75rem 1.5rem;
+            font-weight: 700;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .btn-outline-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+
+        .btn-outline-primary:hover {
+            color: white;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--neon-glow);
+        }
+
+        .btn-outline-primary:hover::before {
+            left: 0;
+        }
+
+        /* Navbar Toggler */
+        .navbar-toggler {
+            border: none;
+            padding: 0.75rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar-toggler:hover {
+            transform: scale(1.1);
+            box-shadow: var(--neon-glow);
+            background: var(--primary);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .navbar {
+                margin: 0 0.5rem;
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .search-container {
+                margin-right: 0.5rem;
+            }
+            
+            .search-input {
+                width: 150px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                margin: 0;
+                border-radius: 0;
+                padding: 0.5rem 0;
+            }
+            
+            .navbar-collapse {
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .nav-link {
+                margin: 0.25rem 0;
+                text-align: left;
+            }
+            
+            .search-container {
+                margin-bottom: 1rem;
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .user-actions {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+                margin-top: 1rem;
+            }
+            
+            .btn-primary, .btn-outline-primary {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem;
+            }
+            
+            .dropdown-menu {
+                position: static !important;
+                transform: none !important;
+                box-shadow: none;
+                border: none;
+                background: rgba(255, 255, 255, 0.05);
+                margin-top: 0.5rem;
+            }
+        }
+
+        /* Demo Content */
+        .demo-content {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            color: white;
+        }
+
+        .demo-content h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .demo-content p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Animation for navbar items */
+        .navbar-nav .nav-item {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .navbar-nav .nav-item:nth-child(1) { animation-delay: 0.1s; }
+        .navbar-nav .nav-item:nth-child(2) { animation-delay: 0.2s; }
+        .navbar-nav .nav-item:nth-child(3) { animation-delay: 0.3s; }
+        .navbar-nav .nav-item:nth-child(4) { animation-delay: 0.4s; }
+        .navbar-nav .nav-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Advanced Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid px-4">
+            <!-- Brand -->
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-paw"></i>PetAdopt
+            </a>
+
+            <!-- Navigation Content -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Main Navigation Links -->
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="fas fa-home"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="petsDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-heart"></i>Find a Pet
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="petsDropdown">
+                            <li><a class="dropdown-item" href="/pages/pets/all-pets.html">
+                                <i class="fas fa-list"></i>All Pets
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/pages/pets/dogs.html">
+                                <i class="fas fa-dog"></i>Dogs
+                            </a></li>
+                            <li><a class="dropdown-item" href="/pages/pets/cats.html">
+                                <i class="fas fa-cat"></i>Cats
+                            </a></li>
+                            <li><a class="dropdown-item" href="/pages/pets/other-pets.html">
+                                <i class="fas fa-dove"></i>Other Pets
+                            </a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pages/pet-care.html">
+                            <i class="fas fa-book-medical"></i>Pet Care
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pages/about.html">
+                            <i class="fas fa-users"></i>About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pages/contact.html">
+                            <i class="fas fa-envelope"></i>Contact
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Side Actions -->
+                <div class="user-actions">
+                    <!-- Authentication Buttons -->
+                    <div class="auth-buttons d-flex gap-2">
+                        <a href="/pages/login.html" class="btn btn-outline-primary">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </a>
+                        <a href="/pages/signup.html" class="btn btn-primary">
+                            <i class="fas fa-user-plus me-2"></i>Sign Up
+                        </a>
+                    </div>
+
+                    <!-- User Dropdown Menu -->
+                    <div class="dropdown user-dropdown d-none">
+                        <button class="btn btn-outline-primary dropdown-toggle" type="button" id="userDropdown" 
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle me-2"></i>
+                            <span>Account</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item" href="/pages/profile.html">
+                                <i class="fas fa-user"></i>My Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="/pages/pets/favorites.html">
+                                <i class="fas fa-heart"></i>Favorites
+                            </a></li>
+                            <li><a class="dropdown-item" href="/pages/pets/adoption.html">
+                                <i class="fas fa-clipboard-list"></i>My Applications
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/pages/profile.html">
+                                <i class="fas fa-cog"></i>Settings
+                            </a></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i>Logout
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Content -->
+    
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        let lastScrollY = window.scrollY;
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Search functionality
+        const searchInputs = document.querySelectorAll('.search-input');
+        const searchButtons = document.querySelectorAll('.search-btn');
+
+        searchButtons.forEach((btn, index) => {
+            btn.addEventListener('click', () => {
+                const query = searchInputs[index].value.trim();
+                if (query) {
+                    console.log('Searching for:', query);
+                    // Implement your search logic here
+                }
+            });
+        });
+
+        searchInputs.forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const query = input.value.trim();
+                    if (query) {
+                        console.log('Searching for:', query);
+                        // Implement your search logic here
+                    }
+                }
+            });
+        });
+
+        // User authentication demo
+        function toggleUserMenu(isLoggedIn, userData = null) {
+            const userDropdown = document.querySelector('.user-dropdown');
+            const authButtons = document.querySelector('.auth-buttons');
+            
+            if (isLoggedIn && userData) {
+                userDropdown.classList.remove('d-none');
+                authButtons.style.display = 'none';
+                
+                // Update user info
+                const userButton = document.querySelector('#userDropdown span');
+                if (userData.name) {
+                    userButton.textContent = userData.name;
+                }
+            } else {
+                userDropdown.classList.add('d-none');
+                authButtons.style.display = 'flex';
+            }
+        }
+
+        // Logout functionality
+        document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleUserMenu(false);
+            
+            // Add logout animation
+            const btn = e.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>Logging out...';
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-sign-out-alt"></i>Logout';
+            }, 1500);
+        });
+
+        // Set active nav link based on current page
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link:not(.dropdown-toggle)');
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentPage || 
+                    (currentPage === '/' && link.getAttribute('href') === '/')) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setActiveNavLink();
+            
+            // Demo: Uncomment to test logged in state
+            // setTimeout(() => {
+            //     toggleUserMenu(true, { name: 'John Doe' });
+            // }, 2000);
+            
+            // Add magnetic effect to buttons
+            document.querySelectorAll('.btn').forEach(button => {
+                button.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    this.style.transform = `translate(${x * 0.1}px, ${y * 0.1}px) scale(1.05)`;
+                });
+                
+                button.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Add ripple effect to clickable elements
+            document.querySelectorAll('.nav-link, .dropdown-item, .btn').forEach(element => {
+                element.addEventListener('click', function(e) {
+                    const ripple = document.createElement('span');
+                    const rect = this.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        left: ${x}px;
+                        top: ${y}px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-radius: 50%;
+                        transform: scale(0);
+                        animation: ripple 0.6s linear;
+                        pointer-events: none;
+                        z-index: 1000;
+                    `;
+                    
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+            
+            /* Smooth transitions for mobile menu */
+            .navbar-collapse {
+                transition: all 0.3s ease-in-out;
+            }
+            
+            /* Enhanced focus states for accessibility */
+            .nav-link:focus,
+            .btn:focus,
+            .dropdown-item:focus,
+            .search-input:focus {
+                outline: 2px solid rgba(102, 126, 234, 0.8);
+                outline-offset: 2px;
+            }
+            
+            /* Loading states */
+            .loading {
+                opacity: 0.7;
+                pointer-events: none;
+            }
+            
+            .loading::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 20px;
+                height: 20px;
+                margin: -10px 0 0 -10px;
+                border: 2px solid rgba(255, 255, 255, 0.3);
+                border-top-color: white;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            /* Notification badge */
+            .notification-badge {
+                position: absolute;
+                top: -8px;
+                right: -8px;
+                background: var(--secondary);
+                color: white;
+                border-radius: 50%;
+                width: 20px;
+                height: 20px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 0.75rem;
+                font-weight: 700;
+                animation: pulse 2s infinite;
+            }
+            
+            @keyframes pulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.1);
+                }
+            }
+            
+            /* Enhanced mobile responsiveness */
+            @media (max-width: 576px) {
+                .navbar-brand {
+                    font-size: 1.3rem;
+                }
+                
+                .user-actions {
+                    padding: 1rem 0;
+                }
+                
+                .search-input {
+                    font-size: 16px; /* Prevents zoom on iOS */
+                }
+            }
+            
+            /* Dark mode support */
+            @media (prefers-color-scheme: dark) {
+                :root {
+                    --glass-bg: rgba(0, 0, 0, 0.3);
+                    --glass-border: rgba(255, 255, 255, 0.1);
+                }
+            }
+            
+            /* Reduced motion support */
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Advanced search with suggestions
+        function initAdvancedSearch() {
+            const searchInputs = document.querySelectorAll('.search-input');
+            const suggestions = ['Dogs', 'Cats', 'Puppies', 'Kittens', 'Golden Retriever', 'Persian Cat', 'Rescue Dogs', 'Senior Pets'];
+            
+            searchInputs.forEach(input => {
+                const suggestionsList = document.createElement('div');
+                suggestionsList.className = 'search-suggestions';
+                suggestionsList.style.cssText = `
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: var(--glass-bg);
+                    backdrop-filter: blur(20px);
+                    border: 1px solid var(--glass-border);
+                    border-radius: 15px;
+                    margin-top: 5px;
+                    max-height: 200px;
+                    overflow-y: auto;
+                    z-index: 1000;
+                    display: none;
+                `;
+                
+                input.parentElement.style.position = 'relative';
+                input.parentElement.appendChild(suggestionsList);
+                
+                input.addEventListener('input', (e) => {
+                    const value = e.target.value.toLowerCase();
+                    if (value.length > 0) {
+                        const filtered = suggestions.filter(s => s.toLowerCase().includes(value));
+                        if (filtered.length > 0) {
+                            suggestionsList.innerHTML = filtered.map(suggestion => `
+                                <div class="search-suggestion" style="
+                                    padding: 0.75rem 1rem;
+                                    cursor: pointer;
+                                    transition: all 0.2s ease;
+                                    color: var(--text-primary);
+                                " onmouseover="this.style.background='rgba(255,255,255,0.1)'" 
+                                   onmouseout="this.style.background='transparent'">
+                                    <i class="fas fa-search me-2"></i>${suggestion}
+                                </div>
+                            `).join('');
+                            suggestionsList.style.display = 'block';
+                            
+                            // Add click handlers
+                            suggestionsList.querySelectorAll('.search-suggestion').forEach(item => {
+                                item.addEventListener('click', () => {
+                                    input.value = item.textContent.trim();
+                                    suggestionsList.style.display = 'none';
+                                });
+                            });
+                        } else {
+                            suggestionsList.style.display = 'none';
+                        }
+                    } else {
+                        suggestionsList.style.display = 'none';
+                    }
+                });
+                
+                // Hide suggestions when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (!input.parentElement.contains(e.target)) {
+                        suggestionsList.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // Initialize advanced search
+        initAdvancedSearch();
+
+        // Toast notifications
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type}`;
+            toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--glass-bg);
+                backdrop-filter: blur(20px);
+                border: 1px solid var(--glass-border);
+                border-radius: 15px;
+                padding: 1rem 1.5rem;
+                color: white;
+                z-index: 2000;
+                transform: translateX(400px);
+                transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+                max-width: 300px;
+                box-shadow: var(--shadow-heavy);
+            `;
+            
+            toast.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button class="btn-close ms-auto" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Auto-hide after 5 seconds
+            const autoHide = setTimeout(() => {
+                hideToast(toast);
+            }, 5000);
+            
+            // Manual close
+            toast.querySelector('.btn-close').addEventListener('click', () => {
+                clearTimeout(autoHide);
+                hideToast(toast);
+            });
+        }
+
+        function hideToast(toast) {
+            toast.style.transform = 'translateX(400px)';
+            setTimeout(() => {
+                toast.remove();
+            }, 400);
+        }
+
+        // Demo notification
+        setTimeout(() => {
+            showToast('Welcome to PetAdopt! Find your perfect companion today.', 'success');
+        }, 3000);
+    </script>
+</body>
+</html>

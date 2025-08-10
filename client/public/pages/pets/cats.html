@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPals - Cats</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #f59e0b;
+            --accent-color: #10b981;
+            --dark-color: #1f2937;
+            --light-color: #f8fafc;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-tertiary: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            --shadow-xl: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glass Morphism Effect */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            background: rgba(255, 255, 255, 0.98);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: rgba(31, 41, 55, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+       
+        
+
+        /* Hero Section */
+        .hero-section {
+            background: transparent;
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+            margin-bottom: 3rem;
+        }
+
+        .hero-image {
+            border-radius: 32px;
+            box-shadow: var(--shadow-xl);
+            transition: all 0.4s ease;
+        }
+
+        .hero-image:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-tertiary);
+            color: white;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            margin: -60px auto 60px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .form-select, .btn {
+            border-radius: 16px;
+            border: 2px solid rgba(99, 102, 241, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            border: none;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Cats Section */
+        .cats-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 4rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+            transform: translateX(-50%);
+        }
+
+        /* Cat Cards */
+        .cat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cat-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cat-image {
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+        }
+
+        .cat-card:hover .cat-image {
+            transform: scale(1.1);
+        }
+
+        .cat-info {
+            padding: 1.5rem;
+        }
+
+        .cat-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .cat-details {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+
+        .badge-primary {
+            background: var(--gradient-primary);
+            border: none;
+        }
+
+        .badge-success {
+            background: var(--gradient-tertiary);
+            border: none;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 200px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(99, 102, 241, 0.1);
+            border-left: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .filter-section {
+                margin: -30px 1rem 30px;
+                padding: 1.5rem;
+            }
+        }
+
+        /* Floating Elements */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+    
+    <!-- Firebase JS SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="config.js"></script>
+    <!-- Initialize Firebase with config from external file -->
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    <!-- Initialize Authentication -->
+    <script src="js/init-auth.js"></script>
+    <script src="js/auth-init.js"></script>
+
+    <!-- Initialize Firebase with config from external file -->
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    <!-- Initialize Authentication -->
+    <script src="js/init-auth.js"></script>
+    <script>
+      observeAuthState();
+    </script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+
+    <!-- Top Bar -->
+    <div class="container-fluid top-bar text-white py-2">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">
+                        <i class="fas fa-phone me-2"></i>Call us: +91 9876543210
+                        <span class="mx-3">|</span>
+                        <i class="fas fa-envelope me-2"></i>Email: forwork.syed@gmail.com
+                    </p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="hero-title fade-in-up">Adopt a Cat</h1>
+                    <p class="hero-subtitle fade-in-up">Find your perfect feline friend and give them a loving home filled with warmth, joy, and endless purrs.</p>
+                    
+                    <div class="feature-card fade-in-up floating">
+                        <div class="d-flex align-items-center">
+                            <div class="feature-icon me-4">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div>
+                                <h5 class="mb-2 text-white">Ready for Adoption</h5>
+                                <p class="text-light mb-0">Loving homes needed for these beautiful souls</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1574144611937-0df059b5ef3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cats for Adoption" class="img-fluid hero-image pulse">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <div class="container">
+        <div class="filter-section">
+            <form id="catFilterForm" class="row g-3">
+                <div class="col-md-3">
+                    <select class="form-select" id="breedFilter">
+                        <option value="">All Breeds</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" id="ageFilter">
+                        <option value="">Any Age</option>
+                        <option value="baby">Baby</option>
+                        <option value="young">Young</option>
+                        <option value="adult">Adult</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select class="form-select" id="genderFilter">
+                        <option value="">Any Gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-search me-2"></i>Apply Filters
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Available Cats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="cats-section">
+                <h2 class="section-title">Available Cats</h2>
+                <div class="row g-4" id="catsList">
+                    <!-- Cats will be loaded dynamically -->
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <!-- Pagination -->
+                <div class="mt-5" id="pagination"></div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cats.js"></script>
+    <script>
+      observeAuthState();
+    </script>
+
+    <!-- Firebase Configuration -->
+    <script src="config.js"></script>
+    <!-- Initialize Firebase with config from external file -->
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    <!-- Initialize Authentication -->
+    <script src="js/init-auth.js"></script>
+    <script>
+      observeAuthState();
+    </script>
+
+    <script>
+        // Add smooth scrolling and animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add intersection observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in-up');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe elements for animation
+            document.querySelectorAll('.cat-card, .feature-card').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Add loading state management
+            const catsList = document.getElementById('catsList');
+            if (catsList && catsList.children.length === 1) {
+                // Replace loading spinner with actual content when cats are loaded
+                setTimeout(() => {
+                    const loading = catsList.querySelector('.loading');
+                    if (loading) {
+                        loading.style.display = 'none';
+                    }
+                }, 2000);
+            }
+
+            // Enhanced form interactions
+            const formSelects = document.querySelectorAll('.form-select');
+            formSelects.forEach(select => {
+                select.addEventListener('focus', function() {
+                    this.parentElement.style.transform = 'translateY(-2px)';
+                });
+                
+                select.addEventListener('blur', function() {
+                    this.parentElement.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Smooth scroll for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+
+        // Dynamic cat card creation with enhanced styling
+        function createCatCard(cat) {
+            return `
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="cat-card">
+                        <div class="position-relative overflow-hidden">
+                            <img src="${cat.image}" alt="${cat.name}" class="w-100 cat-image">
+                            <div class="position-absolute top-0 end-0 p-3">
+                                <span class="badge badge-primary">${cat.status}</span>
+                            </div>
+                        </div>
+                        <div class="cat-info">
+                            <h4 class="cat-name">${cat.name}</h4>
+                            <div class="cat-details">
+                                <p class="mb-2">
+                                    <i class="fas fa-birthday-cake me-2 text-primary"></i>
+                                    ${cat.age} • ${cat.gender}
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                                    ${cat.location}
+                                </p>
+                                <p class="mb-3 text-muted">${cat.description}</p>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge badge-success">${cat.breed}</span>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-heart me-1"></i>Adopt Me
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/components.js"></script>
+</body>
+</html>

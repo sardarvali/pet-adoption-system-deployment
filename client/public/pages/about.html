@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPals - About Us</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Firebase JS SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="config.js"></script>
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    <script src="js/init-auth.js"></script>
+    <script src="js/auth-init.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary-color: #f59e0b;
+            --accent-color: #ec4899;
+            --success-color: #10b981;
+            --dark-color: #0f172a;
+            --light-color: #f8fafc;
+            --text-muted: #64748b;
+            
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
+            
+            --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 25px 50px rgba(0, 0, 0, 0.15);
+            
+            --border-radius: 20px;
+            --border-radius-lg: 30px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: var(--dark-color);
+            overflow-x: hidden;
+            background: var(--light-color);
+        }
+
+        /* Enhanced Animations */
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            33% { 
+                transform: translateY(-15px) rotate(1deg); 
+            }
+            66% { 
+                transform: translateY(-5px) rotate(-1deg); 
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.8; 
+                transform: scale(1); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.05); 
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        
+
+        /* Enhanced Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            padding: 120px 0;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="dots" patternUnits="userSpaceOnUse" width="50" height="50"><circle cx="25" cy="25" r="1.5" fill="white" opacity="0.15"/></pattern></defs><rect width="100%" height="100%" fill="url(%23dots)"/></svg>');
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: rotateGlow 20s linear infinite;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideInLeft 1.2s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            text-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            line-height: 1.6;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image {
+            border-radius: var(--border-radius-lg);
+            box-shadow: 0 50px 100px rgba(0, 0, 0, 0.4);
+            animation: float 8s ease-in-out infinite;
+            width: 100%;
+            height: auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: var(--gradient-accent);
+            border-radius: calc(var(--border-radius-lg) + 10px);
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(20px);
+        }
+
+        /* Enhanced Stats Cards */
+        .stats-card {
+            background: var(--gradient-glass);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--border-radius);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: scaleIn 1s ease-out;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .stats-card:hover::before {
+            left: 100%;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            background: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modern Enhanced Cards */
+        .modern-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-lg);
+            border: none;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .modern-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .modern-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .modern-card:hover {
+            transform: translateY(-20px) rotate(1deg);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modern-card:hover::after {
+            opacity: 0.03;
+        }
+
+        .modern-card img {
+            border-radius: 15px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modern-card:hover img {
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .modern-card h4 {
+            position: relative;
+            z-index: 2;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modern-card p {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Team Cards */
+        .team-card {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+
+        .team-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .team-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .team-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .team-card img {
+            height: 300px;
+            object-fit: cover;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 100%;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .team-card .card-body {
+            padding: 2.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .team-card .card-title {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-card .text-primary {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* Enhanced Section Styles */
+        .section-title {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-secondary);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-weight: 400;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Enhanced Impact Section */
+        .impact-item {
+            display: flex;
+            align-items: center;
+            padding: 2.5rem;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid transparent;
+        }
+
+        .impact-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--gradient-secondary);
+            transition: width 0.4s ease;
+        }
+
+        .impact-item:hover::before {
+            width: 10px;
+        }
+
+        .impact-item:hover {
+            transform: translateX(15px);
+            box-shadow: var(--shadow-lg);
+            border-left-color: var(--primary-color);
+        }
+
+        .impact-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-right: 2rem;
+            box-shadow: var(--shadow-md);
+            flex-shrink: 0;
+            transition: all 0.4s ease;
+        }
+
+        .impact-item:hover .impact-icon {
+            transform: scale(1.1) rotate(3deg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .impact-item h5 {
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Enhanced Partners Section */
+        .partner-logo {
+            filter: grayscale(100%);
+            opacity: 0.6;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            width: 100%;
+            height: 90px;
+            object-fit: contain;
+            border: 2px solid transparent;
+        }
+
+        .partner-logo:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1) rotate(2deg);
+            box-shadow: var(--shadow-md);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        /* Enhanced CTA Button */
+        .cta-button {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50px;
+            padding: 1.2rem 3.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.4);
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(99, 102, 241, 0.5);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Enhanced Footer */
+        
+
+        /* Enhanced Background Patterns */
+        .pattern-bg {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(245, 158, 11, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.03) 0%, transparent 50%);
+        }
+
+        /* Enhanced Animation Classes */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-on-scroll.slide-left {
+            transform: translateX(-60px);
+        }
+
+        .animate-on-scroll.slide-left.visible {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.slide-right {
+            transform: translateX(60px);
+        }
+
+        .animate-on-scroll.slide-right.visible {
+            transform: translateX(0);
+        }
+
+        .animate-on-scroll.scale-in {
+            transform: scale(0.8);
+        }
+
+        .animate-on-scroll.scale-in.visible {
+            transform: scale(1);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Enhancements */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 80px 0;
+                min-height: 85vh;
+            }
+            
+            .stats-card {
+                margin-bottom: 2rem;
+            }
+            
+            .impact-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            
+            .impact-icon {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+            }
+
+            .modern-card,
+            .team-card {
+                margin-bottom: 2rem;
+            }
+
+            .cta-button {
+                padding: 1rem 2.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Additional Modern Effects */
+        .glow-effect {
+            position: relative;
+        }
+
+        .glow-effect::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-primary);
+            border-radius: inherit;
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .glow-effect:hover::before {
+            opacity: 0.7;
+        }
+
+        .text-gradient {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gradient-secondary {
+            background: var(--gradient-secondary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="hero-content">
+                        <h1 class="hero-title">About PetPals</h1>
+                        <p class="hero-subtitle">Transforming lives through compassionate pet adoption. We're more than just a platform – we're a community dedicated to creating perfect matches between loving families and pets in need.</p>
+                        
+                        <div class="row g-4 mt-4">
+                            <div class="col-6">
+                                <div class="stats-card glow-effect">
+                                    <span class="stats-number">1000+</span>
+                                    <p class="mb-0">Pets Adopted</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stats-card glow-effect">
+                                    <span class="stats-number">800+</span>
+                                    <p class="mb-0">Happy Families</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="animate-on-scroll slide-right">
+                        <img src="https://images.unsplash.com/photo-1527526029430-319f10814151?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="About PetPals" class="hero-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-5 pattern-bg">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10">
+                    <div class="animate-on-scroll">
+                        <h2 class="section-title">Our Mission</h2>
+                        <p class="section-subtitle">To create a world where every pet has a loving home and every family can experience the transformative joy of pet companionship through innovative, compassionate adoption solutions.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="modern-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="mb-4" alt="Rescue">
+                        <h4 class="h5 mb-3 text-gradient">Rescue & Rehabilitate</h4>
+                        <p class="text-muted">We partner with local shelters and rescue organizations to provide comprehensive care, rehabilitation, and love to pets awaiting their forever homes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="modern-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1577175889968-f551f5944abd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="mb-4" alt="Match">
+                        <h4 class="h5 mb-3 text-gradient">Perfect Matches</h4>
+                        <p class="text-muted">Using advanced matching algorithms and personal consultations, we ensure the perfect compatibility between pets and families for lifelong happiness.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="modern-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1560743641-3914f2c45636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="mb-4" alt="Support">
+                        <h4 class="h5 mb-3 text-gradient">Lifelong Support</h4>
+                        <p class="text-muted">Our commitment doesn't end at adoption. We provide ongoing support, training resources, and community connections throughout your pet parenting journey.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10">
+                    <div class="animate-on-scroll">
+                        <h2 class="section-title">Meet Our Team</h2>
+                        <p class="section-subtitle">Passionate professionals dedicated to making pet adoption a beautiful experience for everyone involved.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Sarah Johnson">
+                        <div class="card-body">
+                            <h5 class="card-title">Sarah Johnson</h5>
+                            <p class="text-primary mb-2">Founder & CEO</p>
+                            <p class="card-text">Visionary leader passionate about creating a world where every pet finds their perfect family match.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Michael Chen">
+                        <div class="card-body">
+                            <h5 class="card-title">Michael Chen</h5>
+                            <p class="text-primary mb-2">Head Veterinarian</p>
+                            <p class="card-text">Expert veterinarian ensuring the health, wellness, and happiness of every pet in our care.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Emma Davis">
+                        <div class="card-body">
+                            <h5 class="card-title">Emma Davis</h5>
+                            <p class="text-primary mb-2">Adoption Coordinator</p>
+                            <p class="card-text">Specializes in creating magical connections between pets and families through personalized matching.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="team-card text-center animate-on-scroll glow-effect">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="David Wilson">
+                        <div class="card-body">
+                            <h5 class="card-title">David Wilson</h5>
+                            <p class="text-primary mb-2">Pet Behavioral Expert</p>
+                            <p class="card-text">Certified trainer helping pets and families build strong, loving relationships through positive reinforcement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="animate-on-scroll slide-left">
+                        <img src="https://images.unsplash.com/photo-1601758282760-b6cc3d07523d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-3 shadow glow-effect" alt="Our Impact" style="border-radius: 30px !important;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="animate-on-scroll slide-right">
+                        <h2 class="section-title text-start">Our Impact</h2>
+                        
+                        <div class="impact-item">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Success Stories" class="impact-icon">
+                            <div>
+                                <h5 class="mb-2">Countless Success Stories</h5>
+                                <p class="text-muted mb-0">Over 1000 successful adoptions creating lifelong bonds between pets and families across the region.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="impact-item">
+                            <img src="https://images.unsplash.com/photo-1593871075120-982e042088d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Community Support" class="impact-icon">
+                            <div>
+                                <h5 class="mb-2">Thriving Community</h5>
+                                <p class="text-muted mb-0">Building a strong network of volunteers, supporters, and advocates working together for animal welfare.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="impact-item">
+                            <img src="https://images.unsplash.com/photo-1576201836106-db1758fd1c97?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Pet Care" class="impact-icon">
+                            <div>
+                                <h5 class="mb-2">Educational Excellence</h5>
+                                <p class="text-muted mb-0">Comprehensive resources and expert guidance helping pet parents provide the best care possible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="py-5 bg-light pattern-bg">
+        <div class="container">
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10">
+                    <div class="animate-on-scroll">
+                        <h2 class="section-title">Our Partners</h2>
+                        <p class="section-subtitle">Collaborating with amazing organizations to maximize our impact in pet welfare.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="animate-on-scroll scale-in">
+                                <img src="/api/placeholder/150/80" alt="Partner Logo" class="partner-logo">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-5">
+                        <div class="animate-on-scroll">
+                            <a href="contact.html" class="cta-button glow-effect">Become a Partner</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/home.js"></script>
+    <script src="config.js"></script>
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    <script src="js/init-auth.js"></script>
+    <script>
+      observeAuthState();
+    </script>
+
+    <!-- Enhanced Animation Script -->
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            setTimeout(() => {
+                loadingScreen.classList.add('hidden');
+            }, 1000);
+        });
+
+        // Enhanced Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Add staggered delay for grouped animations
+                    const delay = entry.target.closest('.row') 
+                        ? Array.from(entry.target.closest('.row').children).indexOf(entry.target.parentElement) * 150
+                        : index * 100;
+                    
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay);
+                }
+            });
+        }, observerOptions);
+
+        // Enhanced page initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize scroll animations
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+            animateElements.forEach(el => observer.observe(el));
+
+            
+
+            // Enhanced parallax effects
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallaxElements = document.querySelectorAll('.hero-image');
+                
+                parallaxElements.forEach(element => {
+                    if (window.innerWidth > 768) {
+                        const speed = 0.15;
+                        element.style.transform = `translateY(${scrolled * speed}px)`;
+                    }
+                });
+            });
+
+            // Mouse cursor effects
+            const cursor = document.createElement('div');
+            cursor.className = 'cursor';
+            cursor.style.cssText = `
+                position: fixed;
+                width: 20px;
+                height: 20px;
+                background: var(--gradient-primary);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                mix-blend-mode: difference;
+                transition: all 0.1s ease;
+                opacity: 0;
+            `;
+            document.body.appendChild(cursor);
+
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX - 10 + 'px';
+                cursor.style.top = e.clientY - 10 + 'px';
+                cursor.style.opacity = '1';
+            });
+
+            document.addEventListener('mouseleave', () => {
+                cursor.style.opacity = '0';
+            });
+
+            // Enhanced hover effects for interactive elements
+            const interactiveElements = document.querySelectorAll('.stats-card, .modern-card, .team-card, .impact-item, .partner-logo, .cta-button');
+            
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function(e) {
+                    this.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                    cursor.style.transform = 'scale(2)';
+                });
+                
+                element.addEventListener('mouseleave', function(e) {
+                    cursor.style.transform = 'scale(1)';
+                });
+            });
+
+            // Smooth scrolling for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Enhanced loading animations
+            const cards = document.querySelectorAll('.modern-card, .team-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Page transition effect
+            document.body.style.opacity = '0';
+            document.body.style.transform = 'translateY(30px)';
+            document.body.style.transition = 'all 0.6s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+                document.body.style.transform = 'translateY(0)';
+            }, 100);
+        });
+
+        // Performance optimization
+        let ticking = false;
+        function updateAnimations() {
+            // Batch DOM updates for better performance
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateAnimations);
+                ticking = true;
+            }
+        });
+    </script>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="/assets/js/components.js"></script>
+</body>
+</html>

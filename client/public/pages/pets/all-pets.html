@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetPals - Other Pets</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Firebase JS SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    
+    <!-- Firebase Configuration -->
+    <script src="config.js"></script>
+    <script>
+      if (typeof firebaseConfig !== 'undefined') {
+        firebase.initializeApp(firebaseConfig);
+      } else {
+        console.error('Firebase configuration not found. Please ensure config.js exists with proper configuration.');
+      }
+    </script>
+    
+    <!-- Initialize Authentication -->
+    <script src="js/init-auth.js"></script>
+    <script src="js/auth-init.js"></script>
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warm-gradient: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --success-gradient: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            --exotic-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --royal-gradient: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-hover: 0 15px 35px rgba(31, 38, 135, 0.5);
+            --shadow-glow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 70%, #4facfe 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Floating Elements */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-shapes::before,
+        .floating-shapes::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .floating-shapes::before {
+            width: 200px;
+            height: 200px;
+            top: 15%;
+            right: 10%;
+            animation-delay: -8s;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(116, 75, 162, 0.1));
+        }
+
+        .floating-shapes::after {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: -18s;
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.1), rgba(79, 172, 254, 0.1));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-30px) rotate(120deg) scale(1.1); }
+            66% { transform: translateY(-60px) rotate(240deg) scale(0.9); }
+        }
+
+        /* Glass Card Effects */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+      
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3)); }
+            100% { filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            margin: 3rem 0;
+        }
+
+        .form-select, .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            color: white;
+            padding: 1rem 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-select:focus, .form-control:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.5);
+            color: white;
+            box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-select option {
+            background: #2c3e50;
+            color: white;
+            padding: 0.5rem;
+        }
+
+        .form-label {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: var(--secondary-gradient);
+            border: none;
+            border-radius: 20px;
+            padding: 1rem 2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(245, 87, 108, 0.6);
+        }
+
+        .btn-outline-primary {
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 20px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            background: transparent;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline-primary:hover {
+            color: #667eea;
+            background: white;
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Pet Card Styles */
+        .pet-card {
+            height: 100%;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 25px;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .pet-image {
+            height: 280px;
+            background: var(--exotic-gradient);
+            border-radius: 25px 25px 0 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pet-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .pet-card:hover .pet-image::before {
+            transform: translateX(100%);
+        }
+
+        .pet-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .pet-card:hover .pet-image img {
+            transform: scale(1.1);
+        }
+
+        .pet-placeholder {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.7);
+            background: var(--royal-gradient);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pet-info {
+            padding: 2rem;
+            color: white;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+        }
+
+        .pet-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .pet-details {
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .pet-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .pet-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .age-baby { background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); }
+        .age-young { background: var(--success-gradient); }
+        .age-adult { background: var(--warm-gradient); }
+        .age-senior { background: var(--royal-gradient); }
+
+        .species-bird { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); }
+        .species-rabbit { background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); }
+        .species-hamster { background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); }
+        .species-fish { background: linear-gradient(135deg, #00cec9 0%, #00b894 100%); }
+        .species-reptile { background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%); }
+        .species-other { background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 3rem auto;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Pagination */
+        .pagination {
+            justify-content: center;
+            margin-top: 4rem;
+        }
+
+        .page-link {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            color: white;
+            margin: 0 0.5rem;
+            border-radius: 15px;
+            padding: 0.75rem 1.25rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .page-link:hover,
+        .page-item.active .page-link {
+            background: white;
+            color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { 
+                font-size: 2.5rem; 
+            }
+            
+            .floating-shapes::before,
+            .floating-shapes::after { 
+                display: none; 
+            }
+            
+            .pet-image {
+                height: 220px;
+            }
+            
+            .hero-section {
+                padding: 3rem 0;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .pet-info {
+                padding: 1.5rem;
+            }
+            
+            .filter-section .col-md-3 {
+                margin-bottom: 1rem;
+            }
+        }
+
+        /* Special Effects */
+        .sparkle {
+            position: relative;
+        }
+
+        .sparkle::before {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 1.2rem;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Load Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <div class="floating-shapes"></div>
+    
+    <!-- Navigation -->
+    
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Discover Unique Companions</h1>
+            <p class="hero-subtitle">From feathered friends to scaled sweethearts - find your perfect exotic pet</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="glass-card p-4">
+                <h4 class="text-white mb-4">
+                    <i class="fas fa-filter me-2"></i>Find Your Perfect Match
+                </h4>
+                <form id="petFilterForm" class="row g-4 align-items-end">
+                    <div class="col-md-3">
+                        <label for="petSpecies" class="form-label">
+                            <i class="fas fa-paw me-2"></i>Pet Type
+                        </label>
+                        <select class="form-select" id="petSpecies" name="type">
+                            <option value="">All Types</option>
+                            <option value="bird">🐦 Birds</option>
+                            <option value="rabbit">🐰 Rabbits</option>
+                            <option value="hamster">🐹 Hamsters</option>
+                            <option value="guinea pig">🐹 Guinea Pigs</option>
+                            <option value="fish">🐠 Fish</option>
+                            <option value="reptile">🦎 Reptiles</option>
+                            <option value="ferret">🦫 Ferrets</option>
+                            <option value="chinchilla">🐭 Chinchillas</option>
+                            <option value="turtle">🐢 Turtles</option>
+                            <option value="other">🦄 Other</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="petAge" class="form-label">
+                            <i class="fas fa-birthday-cake me-2"></i>Age Group
+                        </label>
+                        <select class="form-select" id="petAge" name="age">
+                            <option value="">Any Age</option>
+                            <option value="baby">🍼 Baby</option>
+                            <option value="young">🌱 Young</option>
+                            <option value="adult">🌟 Adult</option>
+                            <option value="senior">👑 Senior</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="petGender" class="form-label">
+                            <i class="fas fa-venus-mars me-2"></i>Gender
+                        </label>
+                        <select class="form-select" id="petGender" name="gender">
+                            <option value="">Any Gender</option>
+                            <option value="male">♂ Male</option>
+                            <option value="female">♀ Female</option>
+                            <option value="unknown">❓ Unknown</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-search me-2"></i>Search Pets
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pets Section -->
+    <section class="pets-container">
+        <div class="container">
+            <div class="glass-card p-4 mb-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <h2 class="text-white mb-0">
+                        <i class="fas fa-heart text-danger me-2"></i>
+                        Available Pets Looking for Love
+                    </h2>
+                    <div class="text-white-50">
+                        <span id="petCount">Loading...</span> pets available
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="petsContainer">
+                <!-- Pet listings will be loaded dynamically via JavaScript -->
+                <div class="col-12 text-center">
+                    <div class="loading-spinner"></div>
+                    <p class="text-white mt-3">Loading adorable pets...</p>
+                </div>
+            </div>
+            
+            <!-- Empty State -->
+            <div class="col-12 d-none" id="emptyState">
+                <div class="glass-card">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>No Pets Found</h3>
+                        <p>Try adjusting your filters to find more pets, or check back later for new arrivals!</p>
+                        <button class="btn btn-primary mt-3" onclick="clearFilters()">
+                            <i class="fas fa-refresh me-2"></i>Clear Filters
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="mt-4" id="pagination"></div>
+        </div>
+    </section>
+
+    <!-- Load Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load header and footer
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('../../components/header.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('header-placeholder').innerHTML = data);
+
+            fetch('../../components/footer.html')
+                .then(response => response.text())
+                .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+        });
+    </script>
+    <script src="js/auth.js"></script>
+    <script>
+        observeAuthState();
+        
+        // Clear filters function
+        function clearFilters() {
+            document.getElementById('petFilterForm').reset();
+            loadPets();
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPets();
+        });
+    </script>
+    <script src="js/other-pets.js"></script>
+</body>
+</html>
